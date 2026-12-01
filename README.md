@@ -4,15 +4,13 @@
 
 ## Ajustes:
 
-1. que permanezca el subrayado de las tareas y subtareas
+1. que permanezca el subrayado subtareas
 2. adjuntar la foto de arte en la targeta de arte, para que sea mas visible, añadir datos
-3. Organizar calendar
-4. hacer el boton de buscador funcional.
-5. botones de filtros funcionales
-6. cambiar colores de categorias
-7. eliminar y editar subtareas
-8. revisar colores de prioridad
-9. hacer la tarjeta resumen funcional
-10. eleiminar tareas ya escritas del formulario
-11. que el orden de las tareas cambie segun su prioridad
-12. Funcionalidad botón editar
+3. hacer el boton de buscador funcional.
+4. cambiar colores de categorias
+5. eliminar y editar subtareas
+6. revisar colores de prioridad
+7. hacer la tarjeta resumen funcional
+8. eleiminar tareas ya escritas del formulario
+9. que el orden de las tareas cambie segun su prioridad
+10. Funcionalidad botón editar

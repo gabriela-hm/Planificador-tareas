@@ -22,6 +22,20 @@ class TaskManager {
     return this.tasks.find((task) => task.id === taskId);
   }
 
+  filterTasks(filtro){
+    if(filtro === "Todas"){
+      return this.tasks;
+    }
+
+    if (filtro === "Pendientes"){
+      return this.tasks.filter((task) => task.status === "PENDIENTE");
+    }
+
+    if (filtro === "Completadas"){
+      return this.tasks.filter((task) => task.status === "COMPLETADA");
+    }
+  }
+
 
   deleteTask(taskId) {
     const newTaks = [];
@@ -56,7 +70,7 @@ class TaskManager {
     }
   }
 
-  render() {
+  render(filtro = "Todas") {
     const listaTareas = document.querySelector(".lista-tareas");
 
     if (!listaTareas) {
@@ -64,7 +78,7 @@ class TaskManager {
     }
 
     listaTareas.innerHTML = "";
-    for (let task of this.tasks) {
+    for (let task of this.filterTasks(filtro)) {
       const tarjeta = document.createElement("article");
 
       tarjeta.classList.add("tarjeta-tarea");

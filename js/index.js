@@ -59,36 +59,36 @@ document.addEventListener("DOMContentLoaded", () => {
       cambiarFondo(indiceActual);
     });
   }
-
+  //---------------------------------------------------------------------------------------------------------------------
   //SUBRAYADO DE TAREA COMPLETADA
-  document.querySelector(".lista-tareas").addEventListener("change", (event) =>{
+  document.querySelector(".lista-tareas").addEventListener("change", (event) => {
     if (event.target.classList.contains("check-completar")) {
       const tarjetaTarea = event.target.closest(".tarjeta-tarea");
       const taskId = Number(tarjetaTarea.dataset.taskId);
 
       const task = taskManager.getTaskById(taskId);
 
-      if(task) {
+      if (task) {
         task.status = event.target.checked ? "COMPLETADA" : "PENDIENTE";
 
         taskManager.save();
-        taskManager.render();
+        taskManager.render(filtroActual);
       }
     }
   });
-
+  //----------------------------------------------------------------------------------------------------------------------
   //ELIMINAR TAREA
-  document.addEventListener("click", (event) =>{
+  document.addEventListener("click", (event) => {
     if (event.target.closest(".delete-button")) {
       const botonEliminar = event.target.closest(".delete-button");
       const tarjetaTarea = botonEliminar.closest(".tarjeta-tarea");
-      if(tarjetaTarea){
+      if (tarjetaTarea) {
         const taskId = Number(tarjetaTarea.dataset.taskId);
-        
+
         console.log("Tarjeta seleccionada:", tarjetaTarea);
         console.log("ID de la tarjeta:", taskId);
         console.log("Todas las tarjetas:", document.querySelectorAll(".tarjeta-tarea"));
-        
+
         taskManager.deleteTask(taskId);
         taskManager.save();
         tarjetaTarea.remove();
@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
-
+  //--------------------------------------------------------------------------------------------
   //VALIDACION DE CAMPOS FORMULARIO NUEVA TAREA
   function validFormFieldInput(data) {
     let isValid = true;
@@ -169,13 +169,13 @@ document.addEventListener("DOMContentLoaded", () => {
           formData.categoria,
           formData.prioridad
         );
-        
+
         taskManager.save();
         taskManager.render();
 
         console.log("Tarea registrada:", taskManager.tasks);
         alertaError.classList.add("d-none");
-      
+
         const modalElement = document.querySelector("#modalNuevaTarea");
         const modalInstance =
           bootstrap.Modal.getInstance(modalElement) ||
@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
+  //-----------------------------------------------------------------------------------------------------
   //VALIDACION DE CAMPOS FORMULARIO SUBTAREA
   const formNuevaSubtarea = document.querySelector("#formNuevaSubtarea");
   const alertaErrorSubtarea = document.querySelector('#alertaErrorSubtarea');
@@ -225,29 +225,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
+  //-------------------------------------------------------------------------------------------------
   //FUNCIONALIDAD BOTÓN CALENDARIO
-const botonCalendario = document.querySelector(".btn-icono");
-const calendario = document.querySelector("#CalendarioFlotante");
-const contenedorCalendario = document.querySelector(".contenedor-calendario");
+  const botonCalendario = document.querySelector(".btn-icono");
+  const calendario = document.querySelector("#CalendarioFlotante");
+  const contenedorCalendario = document.querySelector(".contenedor-calendario");
 
-if (botonCalendario && calendario) {
-  botonCalendario.addEventListener("click", (event) => {
-    event.stopPropagation();
+  if (botonCalendario && calendario) {
+    botonCalendario.addEventListener("click", (event) => {
+      event.stopPropagation();
 
-    calendario.classList.toggle("activo");
-  });
-}
-
-// Cerrar el calendario al hacer clic fuera
-document.addEventListener("click", (event) => {
-  if (
-    contenedorCalendario &&
-    calendario &&
-    !contenedorCalendario.contains(event.target)
-  ) {
-    calendario.classList.remove("activo");
+      calendario.classList.toggle("activo");
+    });
   }
-});
+
+  // Cerrar el calendario al hacer clic fuera
+  document.addEventListener("click", (event) => {
+    if (
+      contenedorCalendario &&
+      calendario &&
+      !contenedorCalendario.contains(event.target)
+    ) {
+      calendario.classList.remove("activo");
+    }
+  });
+  //--------------------------------------------------------------------------------------------
+  // FILTRO DE BOTONES PARA LAS TAREAS (todas, completadas, pendientes)
+  let filtroActual = "Todas";
+  const botonesFiltro = document.querySelectorAll(".btn-filtro");
+  botonesFiltro.forEach((boton) => {
+    boton.addEventListener("click", () => {
+
+      const filtroSeleccionado = boton.dataset.filtro;
+      filtroActual= filtroSeleccionado;
+      taskManager.render(filtroActual);
+      botonesFiltro.forEach((btn) =>{
+        btn.classList.remove("active");
+      });
+
+      boton.classList.add("active");
+    });
+  });
 
 });
