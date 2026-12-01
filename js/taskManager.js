@@ -13,9 +13,15 @@ class TaskManager {
       description: description,
       dueDate: dueDate,
       categoria: categoria,
-      prioridad: prioridad
+      prioridad: prioridad,
+      status: "PENDIENTE"
     });
   }
+
+  getTaskById(taskId){
+    return this.tasks.find((task) => task.id === taskId);
+  }
+
 
   deleteTask(taskId) {
     const newTaks = [];
@@ -32,18 +38,24 @@ class TaskManager {
     localStorage.setItem("tasks", JSON.stringify(this.tasks))
   }
 
-load() {
-  const savedTasks = localStorage.getItem("tasks");
+  load() {
+    const savedTasks = localStorage.getItem("tasks");
 
-  if (savedTasks) {
-    this.tasks = JSON.parse(savedTasks);
+    if (savedTasks) {
+      this.tasks = JSON.parse(savedTasks);
 
-    this.currentId = this.tasks.reduce((maxId, task) => {
-      return Math.max(maxId, Number(task.id));
-    }, 0);
+      for (let task of this.tasks) {
+        if (!task.status) {
+          task.status = "PENDIENTE";
+        }
+      }
+
+      this.currentId = this.tasks.reduce((maxId, task) => {
+        return Math.max(maxId, Number(task.id));
+      }, 0);
+    }
   }
-}
-  
+
   render() {
     const listaTareas = document.querySelector(".lista-tareas");
 
@@ -56,7 +68,7 @@ load() {
       const tarjeta = document.createElement("article");
 
       tarjeta.classList.add("tarjeta-tarea");
-      tarjeta.dataset.taskId = task.id;  
+      tarjeta.dataset.taskId = task.id;
 
       tarjeta.innerHTML =
         `<div class="tarea-check">
@@ -65,12 +77,18 @@ load() {
           class="form-check-input check-completar" 
           id="tarea-${task.id}"
           aria-label="Marcar tarea como completada"
+          ${task.status === "COMPLETADA" ? "checked" : ""}
         />
       </div>
 
       <div class="tarea-contenido">
         <div class="tarea-header-info">
           <h4 class="tarea-nombre">${task.name}</h4>
+
+
+          <span class="badge badge-estado ${task.status === "COMPLETADA" ? "estado-completada" : "estado-pendiente"}">
+            ${task.status === "COMPLETADA" ? "COMPLETADA" : "PENDIENTE"}
+          </span>
 
           <span class="badge badge-categoria">
             ${task.categoria}

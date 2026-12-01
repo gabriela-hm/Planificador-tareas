@@ -277,6 +277,23 @@ header .container {
   color: var(--color-texto-principal);
 }  
 
+.badge-estado {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+}
+
+.estado-pendiente {
+  background-color: rgba(210, 103, 16, 0.15);
+  color: #8c6e3f;
+}
+
+.estado-completada {
+  background-color: rgba(99, 218, 35, 0.15);
+  color:#0c3e0d;
+}
+
 .badge-categoria {
   background-color: rgba(176, 141, 87, 0.15);
   color: #8c6e3f;
@@ -305,8 +322,8 @@ header .container {
 }
 
 .badge-prioridad.prioridad-baja{
-  background-color: rgba(109, 118, 105, 0.15);
-  color: #6eb92e;
+  background-color: rgba(251, 231, 14, 0.15);
+  color: #b8b824;
   font-weight: 600;
   padding: 0.15rem 0.45rem;
   border-radius: 4px;

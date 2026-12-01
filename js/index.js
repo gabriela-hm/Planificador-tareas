@@ -61,19 +61,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   //SUBRAYADO DE TAREA COMPLETADA
-  const checksCompletar = document.querySelectorAll(".check-completar");
-  checksCompletar.forEach((checkbox) => {
-    checkbox.addEventListener("change", (event) => {
+  document.querySelector(".lista-tareas").addEventListener("change", (event) =>{
+    if (event.target.classList.contains("check-completar")) {
       const tarjetaTarea = event.target.closest(".tarjeta-tarea");
+      const taskId = Number(tarjetaTarea.dataset.taskId);
 
-      if (tarjetaTarea) {
-        if (event.target.checked) {
-          tarjetaTarea.classList.add("tarea-completada");
-        } else {
-          tarjetaTarea.classList.remove("tarea-completada");
-        }
+      const task = taskManager.getTaskById(taskId);
+
+      if(task) {
+        task.status = event.target.checked ? "COMPLETADA" : "PENDIENTE";
+
+        taskManager.save();
+        taskManager.render();
       }
-    });
+    }
   });
 
   //ELIMINAR TAREA
@@ -126,6 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!data.categoria || data.categoria.trim() === "") {
       console.log("Realiza un ajuste: Tienes que elegir una categoria.");
+      isValid = false;
     }
 
     if (!data.fecha || data.fecha.trim() === "") {
