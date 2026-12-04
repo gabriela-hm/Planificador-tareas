@@ -8,11 +8,10 @@
 2. adjuntar la foto de arte en la targeta de arte, para que sea mas visible, añadir datos
 3. hacer el boton de buscador funcional.
 4. cambiar colores de categorias
-5. eliminar y editar subtareas
-6. revisar colores de prioridad
-7. hacer la tarjeta resumen funcional
-8. eleiminar tareas ya escritas del formulario
-9. que el orden de las tareas cambie segun su prioridad
-10. Funcionalidad botón editar
-11. calendario con fecha anterior
-12. alertas de usuario
+5. revisar colores de prioridad
+6. hacer la tarjeta resumen funcional
+7. eleiminar tareas ya escritas del formulario
+8. que el orden de las tareas cambie segun su prioridad
+9. Funcionalidad botón editar
+10. calendario con fecha anterior
+11. alertas de usuario

@@ -190,6 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
   //-----------------------------------------------------------------------------------------------------
  //ABRIR SUBTAREA
   let tareaSeleccionadaId = null;
+  let indiceSubtareaSeleccionada = null;
   document.querySelector(".lista-tareas").addEventListener("click", (event) =>{
     const botonSubtarea = event.target.closest(".btn-subtarea");
 
@@ -199,8 +200,55 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const modalSubtareaEl = document.querySelector("#modalNuevaSubtarea");
       const modalSubtareaInstance = bootstrap.Modal.getOrCreateInstance(modalSubtareaEl);
+
+      indiceSubtareaSeleccionada = null;
+      document.querySelector("#btnGuardarSubtarea").textContent = "Agregar";
       modalSubtareaInstance.show();
+      return;
     }
+
+    const botonEditarSubtarea = event.target.closest(".btn-editar-subtarea");
+    const botonBorrarSubtarea = event.target.closest(".btn-borrar-subtarea");
+    if (!botonEditarSubtarea && !botonBorrarSubtarea) {
+      return;
+    }
+
+    const tarjetaTarea = event.target.closest(".tarjeta-tarea");
+    const itemSubtarea = event.target.closest(".subtarea-item");
+    if (!tarjetaTarea || !itemSubtarea) {
+      return;
+    }
+
+    const task = taskManager.getTaskById(Number(tarjetaTarea.dataset.taskId));
+    const indiceSubtarea = Number(itemSubtarea.dataset.subtareaIndex);
+    if (
+      !task ||
+      !Number.isInteger(indiceSubtarea) ||
+      indiceSubtarea < 0 ||
+      indiceSubtarea >= task.subtareas.length
+    ) {
+      return;
+    }
+
+    if (botonBorrarSubtarea) {
+      task.subtareas.splice(indiceSubtarea, 1);
+    } else {
+      tareaSeleccionadaId = task.id;
+      indiceSubtareaSeleccionada = indiceSubtarea;
+
+      const inputTituloSubtarea = document.querySelector("#tituloSubtarea");
+      inputTituloSubtarea.value = task.subtareas[indiceSubtarea];
+
+      document.querySelector("#btnGuardarSubtarea").textContent = "Editar";
+
+      const modalSubtareaEl = document.querySelector("#modalNuevaSubtarea");
+      const modalSubtareaInstance = bootstrap.Modal.getOrCreateInstance(modalSubtareaEl);
+
+      modalSubtareaInstance.show();
+      }
+
+    taskManager.save();
+    taskManager.render(filtroActual);
   });
 
 
@@ -233,9 +281,15 @@ document.addEventListener("DOMContentLoaded", () => {
       console.log("Subtarea válida, Agregandi a la lista...");  
       const task = taskManager.getTaskById(tareaSeleccionadaId);
       if(task) {
-        task.subtareas.push(textoSubtarea);
+        if(indiceSubtareaSeleccionada === null) {
+          task.subtareas.push(textoSubtarea);
+        } else {
+          task.subtareas[indiceSubtareaSeleccionada] = textoSubtarea;
+        }
+        
         taskManager.save();
         taskManager.render(filtroActual);
+        indiceSubtareaSeleccionada = null;
       }
 
       const modalSubtareaEl = document.querySelector("#modalNuevaSubtarea");

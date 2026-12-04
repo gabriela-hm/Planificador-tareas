@@ -145,9 +145,17 @@ class TaskManager {
         </div>
 
         <ul class="lista-subtareas">
-          ${(task.subtareas || []).map((subtarea) => `
-            <li class="subtarea-item">
-              ${subtarea}
+          ${(task.subtareas || []).map((subtarea, index) => `
+            <li class="subtarea-item" data-subtarea-index="${index}">
+              <span class="subtarea-text">${subtarea}</span>
+              <div class="subtarea-acciones">
+                <button type="button" class="btn-editar-subtarea" title="Editar subtarea" aria-label="Editar subtarea">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button type="button" class="btn-borrar-subtarea" title="Eliminar subtarea" aria-label="Eliminar subtarea">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
             </li>`).join("")}
         </ul>
       </div>

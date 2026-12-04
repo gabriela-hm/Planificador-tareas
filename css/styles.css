@@ -387,6 +387,13 @@ header .container {
   gap: 0.4rem;
 }
 
+.subtarea-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.btn-editar-subtarea,
 .btn-borrar-subtarea {
   background: none;
   border: none;
@@ -397,9 +404,15 @@ header .container {
   transition: opacity 0.2s, color 0.2s;
 }
 
+.subtarea-item:hover .btn-editar-subtarea,
 .subtarea-item:hover .btn-borrar-subtarea {
   opacity: 1;
 }
+
+.btn-editar-subtarea:hover {
+  color: var(--color-acento);
+}
+
 .subtarea-completada {
   text-decoration: line-through;
   color: var(--color-texto-secundario);
