@@ -160,29 +160,45 @@
             <form id="formNuevaTarea">
               <div class="mb-3">
                 <label for="tituloTarea" class="form-label">Título de la tarea</label>
-                <input type="text" class="form-control" id="tituloTarea" placeholder="Ej.Diseñar CSS"
+                <input type="text" class="form-control" id="tituloTarea" autocomplete="off" placeholder="Ej.Diseñar CSS"
                   aria-required="true" required />
               </div>
 
               <div class="mb-3">
-                <label for="prioridadTareaModal" class="form-label">Prioridad</label>
-                <select class="form-select" id="prioridadTareaModal" aria-required="true" required>
-                  <option value="alta">Alta</option>
-                  <option value="media">Media</option>
-                  <option value="baja">Baja</option>
-                </select>
+                <label class="form-label">Prioridad</label>
+                <input type="hidden" id="prioridadTareaModal" value="alta">
+                <div class="selector-personalizado" data-target="prioridadTareaModal">
+                  <button type="button" class="selector-boton">
+                    <span>Alta</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </button>
+                  <div class="selector-opciones d-none">
+                    <button type="button" class="selector-opcion" data-value="alta">Alta</button>
+                    <button type="button" class="selector-opcion" data-value="media">Media</button>
+                    <button type="button" class="selector-opcion" data-value="baja">Baja</button>
+                  </div>
+                </div>
               </div>
 
               <div class="mb-3">
-                <label for="categoriaTarea" class="form-label">Categoría</label>
-                <select class="form-select" id="categoriaTarea" aria-required="true" required>
-                  <option value="" disabled selected>Seleciona una categoría</option>
-                  <option value="universidad">Universidad</option>
-                  <option value="Trabajo">Trabajo</option>
-                  <option value="estudio">Estudio</option>
-                  <option value="oficio">Oficio</option>
-                  <option value="hobbie">Hobbie</option>
-                </select>
+                <label class="form-label">Categoría</label>
+
+                <input type="hidden" id="categoriaTarea" value="">
+
+                <div class="selector-personalizado" data-target="categoriaTarea">
+                  <button type="button" class="selector-boton">
+                    <span>Selecciona una categoría</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </button>
+
+                  <div class="selector-opciones d-none">
+                    <button type="button" class="selector-opcion" data-value="universidad">Universidad</button>
+                    <button type="button" class="selector-opcion" data-value="Trabajo">Trabajo</button>
+                    <button type="button" class="selector-opcion" data-value="estudio">Estudio</button>
+                    <button type="button" class="selector-opcion" data-value="oficio">Oficio</button>
+                    <button type="button" class="selector-opcion" data-value="hobbie">Hobbie</button>
+                  </div>
+                </div>
               </div>
 
               <div class=" mb-3">
@@ -226,7 +242,7 @@
             <form id="formNuevaSubtarea">
               <div class="mb-3">
                 <label for="tituloSubtarea" class="form-label">Subtarea</label>
-                <input type="text" class="form-control" id="tituloSubtarea" placeholder="Ej. Revisar estilos responsive"
+                <input type="text" class="form-control" id="tituloSubtarea" autocomplete="off" placeholder="Ej. Revisar estilos responsive"
                   required />
               </div>
             </form>

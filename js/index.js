@@ -135,6 +135,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const completada = event.target.checked;
     subtareaTexto.classList.toggle("subtarea-completada", completada);
     task.subtareasCompletadas[indiceSubtarea] = completada;
+    if (!completada && task.status === "COMPLETADA"){
+      task.status = "PENDIENTE";
+      taskManager.save();
+      taskManager.render(filtroActual);
+      return;
+    }
 
     const todasCompletadas = task.subtareas.every((subtarea, index) =>
       task.subtareasCompletadas[index] === true
@@ -215,9 +221,49 @@ document.addEventListener("DOMContentLoaded", () => {
         modalInstance.hide();
 
         formNuevaTarea.reset();
+
+        //reiniciar selectores
+        document.querySelector('[data-target="prioridadTareaModal"] .selector-boton span').textContent = "Alta";
+
+        document.querySelector('[data-target="categoriaTarea"] .selector-boton span').textContent = "Selecciona una categoría";
       }
     });
   }
+
+  //SLECTORES PERSONALIZADOS
+  document.querySelectorAll(".selector-personalizado").forEach((selector) =>{
+    const boton = selector.querySelector(".selector-boton");
+    const opciones = selector.querySelector(".selector-opciones");
+
+    boton.addEventListener("click", () => {
+      opciones.classList.toggle("d-none");
+    });
+    opciones.querySelectorAll(".selector-opcion").forEach((opcion) => {
+      opcion.addEventListener("click", () => {
+        const valor = opcion.dataset.value;
+        const texto = opcion.textContent;
+
+        const inputId = selector.dataset.target;
+        const input = document.getElementById(inputId);
+
+        input.value = valor;
+        boton.querySelector("span").textContent = texto;
+
+        opciones.classList.add("d-none");
+      });
+    });
+  });
+
+  //cerrar selectores al hacer clic afuera
+  document.addEventListener("click", (event) => {
+    document.querySelectorAll(".selector-personalizado").forEach((selector) => {
+      if(!selector.contains(event.target)) {
+        selector.querySelector(".selector-opciones").classList.add("d-none");
+      }
+    });
+  });
+
+  
   //-----------------------------------------------------------------------------------------------------
  //ABRIR SUBTAREA
   let tareaSeleccionadaId = null;

@@ -97,7 +97,32 @@ class TaskManager {
     }
 
     listaTareas.innerHTML = "";
-    for (let task of this.filterTasks(filtro)) {
+
+    const tareasOrdenadas = this.filterTasks(filtro).sort((a, b) =>{
+
+      if(a.status !== b.status){
+        return a.status === "PENDIENTE" ? -1 : 1;
+      }
+
+      const ordenPrioridad = {
+        alta: 1,
+        media: 2,
+        baja: 3
+      };
+
+      const diferenciaPrioridad = ordenPrioridad[a.prioridad.toLowerCase()] - ordenPrioridad[b.prioridad.toLowerCase()];
+
+      if(diferenciaPrioridad !== 0) {
+        return diferenciaPrioridad;
+      }
+
+      const fechaA = new Date(a.dueDate);
+      const fechaB = new Date(b.dueDate);
+
+    return fechaA - fechaB;
+    });
+
+    for (let task of tareasOrdenadas) {
       const tarjeta = document.createElement("article");
 
       tarjeta.classList.add("tarjeta-tarea");
@@ -170,7 +195,7 @@ class TaskManager {
                 </button>
               </div>
               <div class="aviso-subtareas d-none" role="alert">
-                <span>Debes completar todas las subtareas antes de completar esta tarea</span>
+                <span>Debes completar todas las subtareas para completar esta tarea</span>
               </div>
             </li>`).join("")}
         </ul>

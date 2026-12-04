@@ -6,14 +6,11 @@
 
 ## Ajustes:
 
-1. No se complete tarea si no se han subrayado subareas
+1. filtrar por prioridad
 2. adjuntar la foto de arte en la targeta de arte, para que sea mas visible, añadir datos
 3. hacer el boton de buscador funcional.
-4. cambiar colores de categorias
-5. revisar colores de prioridad
-6. hacer la tarjeta resumen funcional
-7. eleiminar tareas ya escritas del formulario
-8. que el orden de las tareas cambie segun su prioridad
-9. Funcionalidad botón editar
-10. calendario con fecha anterior
-11. alertas de usuario
+4. revisar colores de prioridad
+5. hacer la tarjeta resumen funcional
+6. Funcionalidad botón editar
+7. calendario con fecha anterior
+8. alertas de usuario
