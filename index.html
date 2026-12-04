@@ -17,7 +17,7 @@
       <form class="buscador">
         <button type="button" class="btn-buscar" aria-label="Buscar">
           <i class="fa-brands fa-sistrix"></i>
-          <input type="text" placeholder="Busca una tarea" />
+          <input type="text" id="busquedaTarea" placeholder="Busca una tarea" autocomplete="off"/>
         </button>
       </form>
 
@@ -59,18 +59,23 @@
         </button>
       </div>
 
-      <div class="grupo-acciones">
-        <select class="select-prioridad" aria-label="Filtrar por prioridad">
-          <option value="" disabled selected>Prioridad</option>
-          <option value="alta">Alta</option>
-          <option value="media">Media</option>
-          <option value="baja">Baja</option>
-        </select>
-
-        <button type="button" class="btn-nueva-tarea" data-bs-toggle="modal" data-bs-target="#modalNuevaTarea">
+      <div class="selector-personalizado filtro-prioridad" data-target="filtroPrioridad">
+        <input type="hidden" id="filtroPrioridad" value="">
+        <button type="button" class="selector-boton select-prioridad">
+          <span>Prioridad</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="selector-opciones d-none">
+          <button type="button" class="selector-opcion" data-value="">Todas</button>
+          <button type="button" class="selector-opcion" data-value="alta">Alta</button>
+          <button type="button" class="selector-opcion" data-value="media">Media</button>
+          <button type="button" class="selector-opcion" data-value="baja">Baja</button>
+        </div>
+         <button type="button" class="btn-nueva-tarea" data-bs-toggle="modal" data-bs-target="#modalNuevaTarea">
           <i class="fa-solid fa-plus"></i> Nueva Tarea
         </button>
       </div>
+     
     </section>
 
     <!-- Panel de Tareas -->
@@ -186,7 +191,12 @@
                 <input type="hidden" id="categoriaTarea" value="">
 
                 <div class="selector-personalizado" data-target="categoriaTarea">
-                  <button type="button" class="selector-boton">
+                  <button
+                    type="button"
+                    class="selector-boton"
+                    aria-describedby="categoriaError"
+                    aria-invalid="false"
+                  >
                     <span>Selecciona una categoría</span>
                     <i class="fa-solid fa-chevron-down"></i>
                   </button>
@@ -198,6 +208,9 @@
                     <button type="button" class="selector-opcion" data-value="oficio">Oficio</button>
                     <button type="button" class="selector-opcion" data-value="hobbie">Hobbie</button>
                   </div>
+                </div>
+                <div id="categoriaError" class="invalid-feedback d-none" role="alert">
+                  Completa este campo.
                 </div>
               </div>
 

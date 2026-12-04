@@ -136,12 +136,13 @@ header .container {
 }
 
 .filtro-tarea {
-  grid-column: 1 / -1;
+  grid-column: 1;
+  width: 100%;
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;/* los elememnto salta a la linea siguiente si el espacio horizontal se acaba */
-  gap: 9.32rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 0.25rem;
 }
 
@@ -189,6 +190,8 @@ header .container {
   box-shadow: 0 0 0 2px var(--color-acento); 
 }
 
+
+
 .select-prioridad option:checked,
 .select-prioridad option:hover,
 .select-prioridad option:focus {
@@ -215,6 +218,8 @@ header .container {
 }
 
 .lista-tareas {
+  grid-column: 1;
+  width: 100%;
   display: flex;
   flex-direction: column; /* apila cada tarea debajo de la otra */
   gap: 0.75rem;
@@ -304,6 +309,48 @@ header .container {
   outline: none;
 }
 
+.selector-personalizado[data-target="categoriaTarea"] .selector-boton.is-invalid,
+.selector-personalizado[data-target="categoriaTarea"] .selector-boton.is-invalid:focus,
+.selector-personalizado[data-target="categoriaTarea"] .selector-boton.is-invalid:hover {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 0.25rem rgba(201, 147, 32, 0.2);
+}
+
+.filtro-prioridad {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.filtro-prioridad .select-prioridad {
+  width: 9rem;
+  padding: 0.35rem 0.9rem;
+  background: var(--color-tarjeta-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-borde-cristal);
+  border-radius: 6px;
+  color: var(--color-texto-secundario);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.filtro-prioridad .select-prioridad:focus,
+.filtro-prioridad .select-prioridad:hover {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 2px var(--color-acento);
+}
+
+.filtro-prioridad .selector-opciones {
+  width: 9rem;
+}
+
+.filtro-prioridad .btn-nueva-tarea {
+  white-space: nowrap;
+}
+
 .selector-opciones {
   position: absolute;
   top: calc(100% + 4px);
@@ -336,10 +383,26 @@ header .container {
   outline: none;
 }
 
+/* mensaje sin tareas */
+.mensaje-sin-tareas {
+  width: 100%;
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-texto-secundario);
+  background: var(--color-tarjeta-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-borde-cristal);
+  border-radius: 10px;
+}
 
+.mensaje-sin-tareas p{
+  margin: 0;
+  font-size: 0.95rem;
+}
 
 .tarea-contenido {
   flex: 1;
+  min-width: 0;
 }
 
 .tarea-header-info {
@@ -508,6 +571,9 @@ header .container {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  margin-left: auto;
+  flex-shrink: 0;
+  align-self: flex-start;
 }
 
 .btn-accion {

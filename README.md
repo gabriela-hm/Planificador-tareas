@@ -6,11 +6,9 @@
 
 ## Ajustes:
 
-1. filtrar por prioridad
 2. adjuntar la foto de arte en la targeta de arte, para que sea mas visible, añadir datos
 3. hacer el boton de buscador funcional.
-4. revisar colores de prioridad
-5. hacer la tarjeta resumen funcional
-6. Funcionalidad botón editar
-7. calendario con fecha anterior
-8. alertas de usuario
+4. hacer la tarjeta resumen funcional
+5. Funcionalidad botón editar
+6. calendario con fecha anterior
+7. alertas de usuario

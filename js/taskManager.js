@@ -89,7 +89,7 @@ class TaskManager {
     }
   }
 
-  render(filtro = "Todas") {
+  render(filtro = "Todas", prioridad = "", busqueda="") {
     const listaTareas = document.querySelector(".lista-tareas");
 
     if (!listaTareas) {
@@ -98,29 +98,44 @@ class TaskManager {
 
     listaTareas.innerHTML = "";
 
-    const tareasOrdenadas = this.filterTasks(filtro).sort((a, b) =>{
+    const terminoBusqueda = busqueda.trim().toLowerCase();
 
-      if(a.status !== b.status){
-        return a.status === "PENDIENTE" ? -1 : 1;
-      }
+    const tareasOrdenadas = this.filterTasks(filtro)
+      .filter((task) => !terminoBusqueda || `${task.name} ${task.description}`.toLowerCase().includes(terminoBusqueda))
+      .filter((task) => !prioridad || task.prioridad === prioridad)
+      .sort((a, b) =>{
+        
+        if(a.status !== b.status){
+          return a.status === "PENDIENTE" ? -1 : 1;
+        }
 
-      const ordenPrioridad = {
-        alta: 1,
-        media: 2,
-        baja: 3
-      };
+        const ordenPrioridad = {
+          alta: 1,
+          media: 2,
+          baja: 3
+        };
 
-      const diferenciaPrioridad = ordenPrioridad[a.prioridad.toLowerCase()] - ordenPrioridad[b.prioridad.toLowerCase()];
+        const diferenciaPrioridad = ordenPrioridad[a.prioridad.toLowerCase()] - ordenPrioridad[b.prioridad.toLowerCase()];
 
-      if(diferenciaPrioridad !== 0) {
-        return diferenciaPrioridad;
-      }
+        if(diferenciaPrioridad !== 0) {
+          return diferenciaPrioridad;
+        }
 
-      const fechaA = new Date(a.dueDate);
-      const fechaB = new Date(b.dueDate);
+        const fechaA = new Date(a.dueDate);
+        const fechaB = new Date(b.dueDate);
 
-    return fechaA - fechaB;
+      return fechaA - fechaB;
     });
+
+    if (tareasOrdenadas.length === 0) {
+      listaTareas.innerHTML = `
+        <div class="mensaje-sin-tareas">
+          <p>No hay tareas disponibles</p>
+        </div>
+      `;
+    }
+      
+
 
     for (let task of tareasOrdenadas) {
       const tarjeta = document.createElement("article");

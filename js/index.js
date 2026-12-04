@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         task.status = event.target.checked ? "COMPLETADA" : "PENDIENTE";
         
         taskManager.save();
-        taskManager.render(filtroActual);
+        taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
       }
     }
   });
@@ -138,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!completada && task.status === "COMPLETADA"){
       task.status = "PENDIENTE";
       taskManager.save();
-      taskManager.render(filtroActual);
+      taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
       return;
     }
 
@@ -196,6 +196,16 @@ document.addEventListener("DOMContentLoaded", () => {
         prioridad: prioridadInput ? prioridadInput.value : "",
       };
 
+      const categoriaError = document.querySelector("#categoriaError");
+      const categoriaSelectorButton = document.querySelector(
+        '[data-target="categoriaTarea"] .selector-boton'
+      );
+      const categoriaInvalida = !formData.categoria || formData.categoria.trim() === "";
+      categoriaError?.classList.toggle("d-none", !categoriaInvalida);
+      categoriaError?.classList.toggle("d-block", categoriaInvalida);
+      categoriaSelectorButton?.classList.toggle("is-invalid", categoriaInvalida);
+      categoriaSelectorButton?.setAttribute("aria-invalid", String(categoriaInvalida));
+
       if (validFormFieldInput(formData)) {
         console.log("Todos los datos son correctos. Guardando tarea...");
 
@@ -208,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         taskManager.save();
-        taskManager.render();
+        taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
 
         console.log("Tarea registrada:", taskManager.tasks);
         alertaError.classList.add("d-none");
@@ -235,6 +245,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const boton = selector.querySelector(".selector-boton");
     const opciones = selector.querySelector(".selector-opciones");
 
+    let temporizadorPrioridad;
+
     boton.addEventListener("click", () => {
       opciones.classList.toggle("d-none");
     });
@@ -247,7 +259,23 @@ document.addEventListener("DOMContentLoaded", () => {
         const input = document.getElementById(inputId);
 
         input.value = valor;
+        input.dispatchEvent(new Event("change"));
         boton.querySelector("span").textContent = texto;
+
+        if (inputId === "categoriaTarea") {
+          const categoriaError = document.querySelector("#categoriaError");
+          categoriaError?.classList.add("d-none");
+          categoriaError?.classList.remove("d-block");
+          boton.classList.remove("is-invalid");
+          boton.setAttribute("aria-invalid", "false");
+        }
+
+        if (selector.dataset.target === "filtroPrioridad") {
+          clearTimeout(temporizadorPrioridad);
+          temporizadorPrioridad = setTimeout(() => {
+            boton.querySelector("span").textContent = "Prioridad";
+          }, 3000);
+        }
 
         opciones.classList.add("d-none");
       });
@@ -326,7 +354,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
     taskManager.save();
-    taskManager.render(filtroActual);
+    taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
   });
 
 
@@ -367,7 +395,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         
         taskManager.save();
-        taskManager.render(filtroActual);
+        taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
         indiceSubtareaSeleccionada = null;
       }
 
@@ -413,13 +441,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const filtroSeleccionado = boton.dataset.filtro;
       filtroActual= filtroSeleccionado;
-      taskManager.render(filtroActual);
+      taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
       botonesFiltro.forEach((btn) =>{
         btn.classList.remove("active");
       });
 
       boton.classList.add("active");
     });
+  });
+
+  //FILTRO PRIORIDAD
+  const filtroPrioridad = document.querySelector("#filtroPrioridad");
+  const buscadorTarea = document.querySelector("#busquedaTarea");
+
+  filtroPrioridad.addEventListener("change", () => {
+    taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
+  });
+
+  buscadorTarea.addEventListener("input", () => {
+    taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
   });
 
 });
