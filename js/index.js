@@ -69,8 +69,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const task = taskManager.getTaskById(taskId);
 
       if (task) {
-        task.status = event.target.checked ? "COMPLETADA" : "PENDIENTE";
+        if(event.target.checked && task.subtareas.length > 0) {
+          const todasCompletadas = task.subtareas.every((subtarea, index) => 
+            task.subtareasCompletadas[index] === true);
+          if (!todasCompletadas) {
+            event.target.checked = false;
+            const aviso = tarjetaTarea.querySelector(".aviso-subtareas");
+            aviso?.classList.remove("d-none");
+            return;
+          }
+        }
 
+        task.status = event.target.checked ? "COMPLETADA" : "PENDIENTE";
+        
         taskManager.save();
         taskManager.render(filtroActual);
       }
@@ -96,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
-
+  //----------------------------------------------------------------------------------------------------------------------
   //TACHADO DE SUBTAREA COMPLETADA
   document.addEventListener("change", (event) => {
     if (!event.target.matches(".check-subtarea")) {
@@ -124,6 +135,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const completada = event.target.checked;
     subtareaTexto.classList.toggle("subtarea-completada", completada);
     task.subtareasCompletadas[indiceSubtarea] = completada;
+
+    const todasCompletadas = task.subtareas.every((subtarea, index) =>
+      task.subtareasCompletadas[index] === true
+    );
+
+    if(todasCompletadas){
+      tarjetaTarea.querySelector(".aviso-subtareas")?.classList.add("d-none")
+    }
+
     taskManager.save();
   });
   //--------------------------------------------------------------------------------------------

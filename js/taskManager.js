@@ -169,6 +169,9 @@ class TaskManager {
                   <i class="fa-solid fa-xmark"></i>
                 </button>
               </div>
+              <div class="aviso-subtareas d-none" role="alert">
+                <span>Debes completar todas las subtareas antes de completar esta tarea</span>
+              </div>
             </li>`).join("")}
         </ul>
       </div>
