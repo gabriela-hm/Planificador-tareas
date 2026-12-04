@@ -15,7 +15,8 @@ class TaskManager {
       categoria: categoria,
       prioridad: prioridad,
       status: "PENDIENTE",
-      subtareas: []
+      subtareas: [],
+      subtareasCompletadas: [],
     });
   }
 
@@ -69,6 +70,12 @@ class TaskManager {
         if(!task.subtareas){
           task.subtareas = [];
         }
+        const subtareasCompletadas = Array.isArray(task.subtareasCompletadas)
+          ? task.subtareasCompletadas
+          : [];
+        task.subtareasCompletadas = task.subtareas.map((_, index) =>
+          Boolean(subtareasCompletadas[index]),
+        );
       }
 
       const savedCurrentId = localStorage.getItem("currentId");
@@ -146,8 +153,14 @@ class TaskManager {
 
         <ul class="lista-subtareas">
           ${(task.subtareas || []).map((subtarea, index) => `
-            <li class="subtarea-item" data-subtarea-index="${index}">
-              <span class="subtarea-text">${subtarea}</span>
+            <li class="subtarea-item gap-2" data-subtarea-index="${index}">
+              <input 
+                type="checkbox"
+                class="form-check-input check-subtarea"
+                ${task.subtareasCompletadas[index] ? "checked" : ""}
+                aria-label="Marcar subtarea como completada"
+              />
+              <span class="subtarea-text  ${task.subtareasCompletadas[index] ? "subtarea-completada" : ""}">${subtarea}</span>
               <div class="subtarea-acciones">
                 <button type="button" class="btn-editar-subtarea" title="Editar subtarea" aria-label="Editar subtarea">
                   <i class="fa-solid fa-pen"></i>

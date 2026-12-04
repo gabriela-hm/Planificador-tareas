@@ -2,9 +2,11 @@
 
 ### Figma: [link Figma](https://www.figma.com/design/6yp9PkmA5N9TKMItnH0aqP/Sin-t%C3%ADtulo?node-id=1-4&t=qklZFTp8Qv90oDs4-1)
 
+### Deploy: [Link Deply](https://gabriela-hm.github.io/Planificador-tareas/)
+
 ## Ajustes:
 
-1. que permanezca el subrayado subtareas
+1. No se complete tarea si no se han subrayado subareas
 2. adjuntar la foto de arte en la targeta de arte, para que sea mas visible, añadir datos
 3. hacer el boton de buscador funcional.
 4. cambiar colores de categorias

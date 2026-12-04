@@ -97,23 +97,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  //SUBRAYADO DE SUBTAREA COMPLETADA
+  //TACHADO DE SUBTAREA COMPLETADA
   document.addEventListener("change", (event) => {
-    if (
-      event.target.matches(".subtarea-item input[type='checkbox']") ||
-      event.target.matches(".lista-subtareas input[type='checkbox']")
-    ) {
-      const subtareaItem = event.target.closest(".subtarea-item");
-      const label = subtareaItem ? subtareaItem.querySelector("label") : null;
-
-      if (label) {
-        if (event.target.checked) {
-          label.classList.add("subtarea-completada");
-        } else {
-          label.classList.remove("subtarea-completada");
-        }
-      }
+    if (!event.target.matches(".check-subtarea")) {
+      return;
     }
+
+    const subtareaItem = event.target.closest(".subtarea-item");
+    const subtareaTexto = subtareaItem?.querySelector(".subtarea-text");
+    const tarjetaTarea = subtareaItem?.closest(".tarjeta-tarea");
+    const task = tarjetaTarea
+      ? taskManager.getTaskById(Number(tarjetaTarea.dataset.taskId))
+      : null;
+    const indiceSubtarea = Number(subtareaItem?.dataset.subtareaIndex);
+
+    if (
+      !task ||
+      !subtareaTexto ||
+      !Number.isInteger(indiceSubtarea) ||
+      indiceSubtarea < 0 ||
+      indiceSubtarea >= task.subtareas.length
+    ) {
+      return;
+    }
+
+    const completada = event.target.checked;
+    subtareaTexto.classList.toggle("subtarea-completada", completada);
+    task.subtareasCompletadas[indiceSubtarea] = completada;
+    taskManager.save();
   });
   //--------------------------------------------------------------------------------------------
   //VALIDACION DE CAMPOS FORMULARIO NUEVA TAREA
@@ -232,6 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (botonBorrarSubtarea) {
       task.subtareas.splice(indiceSubtarea, 1);
+      task.subtareasCompletadas.splice(indiceSubtarea, 1);
     } else {
       tareaSeleccionadaId = task.id;
       indiceSubtareaSeleccionada = indiceSubtarea;
@@ -283,6 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if(task) {
         if(indiceSubtareaSeleccionada === null) {
           task.subtareas.push(textoSubtarea);
+          task.subtareasCompletadas.push(false);
         } else {
           task.subtareas[indiceSubtareaSeleccionada] = textoSubtarea;
         }
