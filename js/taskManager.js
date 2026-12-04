@@ -14,7 +14,8 @@ class TaskManager {
       dueDate: dueDate,
       categoria: categoria,
       prioridad: prioridad,
-      status: "PENDIENTE"
+      status: "PENDIENTE",
+      subtareas: []
     });
   }
 
@@ -50,6 +51,9 @@ class TaskManager {
 
   save() {
     localStorage.setItem("tasks", JSON.stringify(this.tasks))
+
+    const currentId = String(this.currentId);
+    localStorage.setItem("currentId", currentId);
   }
 
   load() {
@@ -62,11 +66,19 @@ class TaskManager {
         if (!task.status) {
           task.status = "PENDIENTE";
         }
+        if(!task.subtareas){
+          task.subtareas = [];
+        }
       }
 
-      this.currentId = this.tasks.reduce((maxId, task) => {
+      const savedCurrentId = localStorage.getItem("currentId");
+      const maxId = this.tasks.reduce((maxId, task) => {
         return Math.max(maxId, Number(task.id));
       }, 0);
+
+      this.currentId = savedCurrentId
+        ? Math.max(Number(savedCurrentId), maxId)
+        : maxId;
     }
   }
 
@@ -133,6 +145,10 @@ class TaskManager {
         </div>
 
         <ul class="lista-subtareas">
+          ${(task.subtareas || []).map((subtarea) => `
+            <li class="subtarea-item">
+              ${subtarea}
+            </li>`).join("")}
         </ul>
       </div>
 

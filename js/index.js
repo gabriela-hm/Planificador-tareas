@@ -188,6 +188,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   //-----------------------------------------------------------------------------------------------------
+ //ABRIR SUBTAREA
+  let tareaSeleccionadaId = null;
+  document.querySelector(".lista-tareas").addEventListener("click", (event) =>{
+    const botonSubtarea = event.target.closest(".btn-subtarea");
+
+    if (botonSubtarea) {
+      const tarjetaTarea = botonSubtarea.closest(".tarjeta-tarea");
+      tareaSeleccionadaId = Number(tarjetaTarea.dataset.taskId);
+
+      const modalSubtareaEl = document.querySelector("#modalNuevaSubtarea");
+      const modalSubtareaInstance = bootstrap.Modal.getOrCreateInstance(modalSubtareaEl);
+      modalSubtareaInstance.show();
+    }
+  });
+
+
   //VALIDACION DE CAMPOS FORMULARIO SUBTAREA
   const formNuevaSubtarea = document.querySelector("#formNuevaSubtarea");
   const alertaErrorSubtarea = document.querySelector('#alertaErrorSubtarea');
@@ -214,7 +230,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (alertaErrorSubtarea) {
         alertaErrorSubtarea.classList.add("d-none");
       }
-      console.log("Subtarea válida, Agregandi a la lista...");
+      console.log("Subtarea válida, Agregandi a la lista...");  
+      const task = taskManager.getTaskById(tareaSeleccionadaId);
+      if(task) {
+        task.subtareas.push(textoSubtarea);
+        taskManager.save();
+        taskManager.render(filtroActual);
+      }
 
       const modalSubtareaEl = document.querySelector("#modalNuevaSubtarea");
       const modalSubtareaInstance =

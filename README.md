@@ -14,3 +14,5 @@
 8. eleiminar tareas ya escritas del formulario
 9. que el orden de las tareas cambie segun su prioridad
 10. Funcionalidad botón editar
+11. calendario con fecha anterior
+12. alertas de usuario
