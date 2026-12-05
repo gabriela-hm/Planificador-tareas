@@ -135,6 +135,10 @@
       <!-- flotamte con descripcion de la obra de arte actual-->
       <aside class="cuadro-arte-info" id="cuadroArteInfo">
         <div class="arte-texto-contenido">
+          <button type="button" class="arte-imagen-boton" aria-label="Ampliar imagen de la obra"
+            title="Ver imagen ampliada">
+            <img id="arteImagen" class="arte-imagen" alt="">
+          </button>
           <h5 id="arteTitulo" class="arte-titulo">Titulo de la obra</h5>
           <p id="arteAutor" class="arte-autor">Artista / año</p>
           <p id="arteDescripcion" class="arte-descripcion">Breve descripcion de la pintura que adorna el fondo de la
@@ -143,10 +147,21 @@
       </aside>
     </div>
 
-
-
-
-
+    <!-- modal abrir imagen grande -->
+    <div class="modal fade modal-arte" id="modalImagenArte" tabindex="-1" aria-labelledby="modalImagenArteTitulo"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalImagenArteTitulo"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img id="imagenArteAmpliada" class="imagen-arte-ampliada" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
 
 
     <!-- modal nueva tarea -->

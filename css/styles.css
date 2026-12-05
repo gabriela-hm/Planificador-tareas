@@ -915,7 +915,7 @@ header .container {
 .cuadro-arte-info {
   background-color: var(--color-tarjeta-bg);
   backdrop-filter: blur(10px);
-  border-left: 3px solid var(--color-acento);
+  border-left: 3px solid var(--color-borde-cristal);
   border-top: 1px solid var(--color-borde-cristal);
   border-right: 1px solid var(--color-borde-cristal);
   border-bottom: 1px solid var(--color-borde-cristal);
@@ -924,6 +924,45 @@ header .container {
   box-shadow: var(--sombra-sutil);
   position: static;
   margin-top: 0.85rem;
+  display: flow-root;
+}
+
+.arte-texto-contenido {
+  min-width: 0;
+}
+
+.arte-imagen {
+  float: right;
+  width: 100px;
+  height: 78px;
+  margin: 0 0 0.5rem 0.75rem;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.arte-imagen-boton {
+  float: right;
+  margin: 0 0 0.5rem 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.arte-imagen-boton .arte-imagen {
+  float: none;
+  display: block;
+  margin: 0;
+}
+
+.imagen-arte-ampliada {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
 }
 
 .arte-titulo {

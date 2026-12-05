@@ -120,7 +120,7 @@ class TaskManager {
 
     const mensajeMotivacional = document.querySelector("#mensajeMotivacional");
     if(total === 0){
-      mensajeMotivacional.textContent = "Comienza a organizar sus tareas!";
+      mensajeMotivacional.textContent = "Comienza a organizar tus tareas!";
     }else if (porcentajeCompletadas === 100){
       mensajeMotivacional.textContent = "Excelente, Has completado todo!";
     }else if (porcentajeCompletadas >=75){

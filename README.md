@@ -7,4 +7,3 @@
 ## Ajustes:
 
 2. adjuntar la foto de arte en la targeta de arte, para que sea mas visible, añadir datos
-3. hacer la tarjeta resumen funcional
