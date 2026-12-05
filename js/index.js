@@ -239,7 +239,111 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+  //-----------------------------------------------------------------------------------------------------------------------------------
+  // CALENDARIO PERSONALIZADO
+    const calendarioPersonalizado = document.querySelector(".calendario-contenedor");
+    const campoFechaTarea = document.querySelector("#fechaTarea");
+    const botonCalendarioFecha = document.querySelector(".btn-calendario-fecha");
+    const calendarioFechas = document.querySelector(".calendario-fechas");
+    const mesActual = document.querySelector(".mes-actual");
 
+    const botonMesAnterior = document.querySelector(".mes-anterior");
+    const botonMesSiguiente = document.querySelector(".mes-siguiente");
+    const hoy = new Date();
+
+    let mesCalendario = hoy.getMonth();
+    let anioCalendario = hoy.getFullYear();
+
+    const nombresMeses=[
+      "Enero", "Febrero", "Marzo", "Abril",
+      "Mayo", "Junio", "Julio", "Agosto",
+      "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    function mostrarCalendario() {
+      mesActual.textContent = `${nombresMeses[mesCalendario]} ${anioCalendario}`;
+      calendarioFechas.innerHTML = "";
+
+      const primerDia = new Date(anioCalendario, mesCalendario, 1);
+      const ultimoDia = new Date(anioCalendario, mesCalendario + 1, 0);
+      const  espaciosVacios = (primerDia.getDay() + 6) % 7;
+
+      for (let i = 0; i < espaciosVacios; i++) {
+        const espacio = document.createElement("span");
+        calendarioFechas.appendChild(espacio);
+      }
+
+      for (let dia = 1; dia <= ultimoDia.getDate(); dia++) {
+        const fecha = new Date(anioCalendario, mesCalendario, dia);
+        const botonDia = document.createElement("button");
+        botonDia.type = "button";
+        botonDia.textContent = dia;
+        botonDia.classList.add("dia-calendario");
+
+        const fechaIso = [
+          anioCalendario,
+          String(mesCalendario + 1).padStart(2, "0"),
+          String(dia).padStart(2, "0")
+        ].join("-");
+
+        const fechaHoy = new Date(
+          hoy.getFullYear(),
+          hoy.getMonth(),
+          hoy.getDate()
+        );
+
+        if(fecha < fechaHoy){
+          botonDia.disabled = true;
+          botonDia.classList.add("dia-deshabilitado");
+        }
+
+        if(fechaIso === campoFechaTarea.value){
+          botonDia.classList.add("dia-seleccionado");
+        }
+
+        botonDia.addEventListener("click", () =>{
+          campoFechaTarea.value = fechaIso;
+          calendarioPersonalizado.classList.add("d-none");
+          mostrarCalendario();
+        });
+        calendarioFechas.appendChild(botonDia);
+      }
+    }
+    campoFechaTarea.addEventListener("click", () =>{
+      calendarioPersonalizado.classList.toggle("d-none");
+      mostrarCalendario();
+    });
+
+    botonCalendarioFecha.addEventListener("click", (event) => {
+      event.preventDefault();
+      calendarioPersonalizado.classList.toggle("d-none");
+      mostrarCalendario();
+    });
+
+    botonMesAnterior.addEventListener("click", () => {
+      if(mesCalendario === 0){
+        mesCalendario= 11;
+        anioCalendario--;
+      }else {
+        mesCalendario--;
+      }
+      mostrarCalendario();
+    });
+
+    botonMesSiguiente.addEventListener("click", () => {
+      if(mesCalendario === 11){
+          mesCalendario = 0;
+          anioCalendario++;
+      } else {
+        mesCalendario++;
+      }
+
+      mostrarCalendario();
+    });
+  
+
+
+  //-----------------------------------------------------------------------------------------------------------------------------------
   //SLECTORES PERSONALIZADOS
   document.querySelectorAll(".selector-personalizado").forEach((selector) =>{
     const boton = selector.querySelector(".selector-boton");

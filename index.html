@@ -221,8 +221,39 @@
               </div>
 
               <div class="mb-3">
-                <label for="fechaTarea" class="form-label" aria-required="true">Fecha</label>
-                <input type="date" class="form-control" id="fechaTarea" required>
+                <label for="fechaTarea" class="form-label" >Fecha</label>
+                <div class="calendario-personalizado">
+                  <input type="text" class="form-control" id="fechaTarea" placeholder="Selecciona una fecha" readonly required>
+                  <button
+                    type="button"
+                    class="btn-calendario-fecha"
+                    aria-label="Abrir calendario"
+                    aria-controls="calendarioFechaTarea"
+                  >
+                    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                  </button>
+                  <div id="calendarioFechaTarea" class="calendario-contenedor d-none">
+                    <div class="calendario-header">
+                      <button type="button" class="mes-anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                      </button>
+                      <span class="mes-actual"></span>
+                      <button type="button" class="mes-siguiente">
+                        <i class="fa-solid fa-chevron-right"></i>
+                      </button>
+                    </div>
+                    <div class="calendario-dias">
+                      <span>Lun</span>
+                      <span>Mar</span>
+                      <span>Mié</span>
+                      <span>Jue</span>
+                      <span>Vie</span>
+                      <span>Sáb</span>
+                      <span>Dom</span>
+                    </div>
+                    <div class="calendario-fechas"></div>
+                  </div>
+                </div>
               </div>
             </form>
           </div>

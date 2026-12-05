@@ -10,5 +10,4 @@
 3. hacer el boton de buscador funcional.
 4. hacer la tarjeta resumen funcional
 5. Funcionalidad botón editar
-6. calendario con fecha anterior
-7. alertas de usuario
+6. alertas de usuario

@@ -316,6 +316,126 @@ header .container {
   box-shadow: 0 0 0 0.25rem rgba(201, 147, 32, 0.2);
 }
 
+
+/* CALENDARIO PERSONALIZADO */
+.calendario-personalizado {
+  position: relative;
+  width: 100%;
+}
+
+#fechaTarea {
+  padding-right: 2.75rem;
+  cursor: pointer;
+}
+
+.btn-calendario-fecha {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  transform: translateY(-50%);
+  padding: 0.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto-secundario);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.btn-calendario-fecha:hover {
+  color: var(--color-acento);
+}
+
+.btn-calendario-fecha:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.calendario-contenedor {
+  position: absolute;
+  top: auto;
+  bottom: calc(100% + 5px);
+  right: 0;
+  width: 300px;
+  max-width: calc(100vw - 2rem);
+  padding: 15px;
+  background: var(--color-tarjeta-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-borde-cristal);
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  z-index: 1060;
+}
+
+.calendario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  color: var(--color-texto-principal);
+  font-weight: 500;
+}
+
+.calendario-header button {
+  background: transparent;
+  border: none;
+  color: var(--color-texto-secundario);
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.calendario-header button:hover {
+  color: var(--color-acento);
+}
+
+.calendario-dias,
+.calendario-fechas {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.calendario-dias span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  padding: 5px 0;
+}
+
+.dia-calendario {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-texto-principal);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dia-calendario:not(:disabled):hover {
+  background: rgba(204, 161, 98, 0.18);
+  box-shadow: 0 0 0 2px rgba(176, 141, 87, 0.28);
+}
+
+.dia-calendario.dia-seleccionado {
+  background: var(--color-acento);
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(176, 141, 87, 0.35);
+}
+
+.dia-calendario:disabled,
+.dia-calendario.dia-deshabilitado {
+  color: var(--color-texto-secundario);
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.calendario-personalizado input {
+  cursor: pointer;
+}
+
+/* PRIORIDAD */
 .filtro-prioridad {
   display: flex;
   align-items: center;
