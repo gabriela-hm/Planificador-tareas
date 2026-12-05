@@ -8,124 +8,124 @@ console.log("Tareas recuperadas:", taskManager.tasks);
 document.addEventListener("DOMContentLoaded", () => {
   const misImagenes = [
     {
-      url: "../img/Berglandschaft.jpg",
+      url: "img/Berglandschaft.jpg",
       titulo: "Berglandschaft-1916",
       autor: "August Babberger",
       descripcion: "Representa una vista panorámica y geométrica de laderas montañosas y valles con trazos fluidos y colores luminosos propios de su etapa en Suiza durante la Primera Guerra Mundial",
     },
     {
-      url: "../img/boote in der.jpg",
+      url: "img/boote in der.jpg",
       titulo: "Boote in der Abendsonne",
       autor: "Fritz Schaefler ",
       descripcion: "La escena representa embarcaciones sobre el agua iluminadas por la luz rasante del atardecer.",
     },
     {
-      url: "../img/florence.jpg",
+      url: "img/florence.jpg",
       titulo: "Florence, Porta a Prato",
       autor: "Vittorio Matteo Corcos ",
       descripcion:
         "La pintura retrata una animada escena urbana cotidiana en los alrededores de la histórica Porta a Prato de Florencia, llena de movimiento y color.",
     },
     {
-      url: "../img/Ponte Vecchio in Florence.jpg",
+      url: "img/Ponte Vecchio in Florence.jpg",
       titulo: "Ponte Vecchio in Florence",
       autor: "Enzo Fanfani ",
       descripcion:
         "Representa una vista luminosa del histórico Ponte Vecchio sobre el río Arno en Florencia, flanqueado por sus características edificaciones y tiendas colgantes",
     },
     {
-      url: "../img/Polar bear.jpg",
+      url: "img/Polar bear.jpg",
       titulo: "Polar bear",
       autor: "Gibson & Co. Lith",
       descripcion:
         "Combina el rigor descriptivo de la ilustración zoológica decimonónica con el acabado dramático y atractivo propio de los carteles y láminas decorativas de la época",
     },
     {
-      url: "../img/Boatmen on the Missouri.jpg",
+      url: "img/Boatmen on the Missouri.jpg",
       titulo: "Boatmen on the Missouri",
       autor: "George Caleb Bingham",
       descripcion:
         "La composición organiza las figuras en una estructura piramidal clásica sobre la horizontal del río, empleando veladuras suaves y una iluminación luminista dorada que modela el volumen escultórico de los barqueros frente a la atmósfera brumosa y serena del fondo.",
     },
     {
-      url: "../img/Kamelen in een landschap.jpg",
+      url: "img/Kamelen in een landschap.jpg",
       titulo: "Kamelen in een landschap (1884)",
       autor: "August Le Gras",
       descripcion:
         " Ejecutada a pincel en acuarela con tonos terrosos, cálidos y suaves, combina el estudio anatómico preciso de los animales con una atmósfera serena y luminosa.",
     },
     {
-      url: "../img/The Walrus.jpg",
+      url: "img/The Walrus.jpg",
       titulo: "The Walrus (1861-1867)",
       autor: "Joseph Wolf",
       descripcion:
         " La obra destaca por el realismo anatómico de los animales y por integrar el rigor científico del siglo XIX dentro de un paisaje natural sereno y envolvente.",
     },
     {
-      url: "../img/Gold- and Silverfish in an Aquarium.jpg",
+      url: "img/Gold- and Silverfish in an Aquarium.jpg",
       titulo: "Gold- and Silverfish in an Aquarium ",
       autor: "Gerrit Willem Dijsselho",
       descripcion:
         "Inspirada en sus frecuentes visitas al acuario del zoológico Artis de Ámsterdam, la pintura captura la atmósfera silenciosa y sumergida del agua mediante pinceladas sueltas, tonos tenues y sutiles reflejos de luz sobre las escamas",
     },
     {
-      url: "../img/Cows in a Meadow.jpg",
+      url: "img/Cows in a Meadow.jpg",
       titulo: "Cows in a Meadow",
       autor: "Eugène Boudin ",
       descripcion:
         "Pintada al aire libre con pinceladas rápidas y sueltas de corte preimpresionista, la obra disuelve progresivamente los contornos del ganado en la distancia para priorizar la luz natural, la atmósfera y el movimiento del cielo sobre el detalle anatómico.",
     },
     {
-      url: "../img/A hunter with rabbits (1817-1818).jpg",
+      url: "img/A hunter with rabbits (1817-1818).jpg",
       titulo: "A hunter with rabbits (1817-1818)",
       autor: "Henry Thomas Alken ",
       descripcion:
         " Ejecutada mediante grabado de barniz blando (soft-ground etching) e iluminada a mano con acuarela sobre papel, conservando la textura granulada del dibujo original a grafito",
     },
     {
-      url: "../img/Raumstudie zu die Kinderkrippe (1890).jpg",
+      url: "img/Raumstudie zu die Kinderkrippe (1890).jpg",
       titulo: "Raumstudie zu die Kinderkrippe (1890)",
       autor: "Albert Anker",
       descripcion:
         " La composición establece la perspectiva lineal de la estancia y la entrada de luz natural desde los ventanales laterales mediante pinceladas sueltas y tonos terrosos y cálidos, priorizando la atmósfera y la profundidad arquitectónica antes de incorporar las figuras infantiles.",
     },
     {
-      url: "../img/Midsummer’s Eve..jpg",
+      url: "img/Midsummer’s Eve..jpg",
       titulo: "Midsummer’s Eve.",
       autor: "Jørgen Sonne",
       descripcion:
         "Representa a peregrinos enfermos reposando en la tumba de Santa Elena con la esperanza de sanar. Conservada en la Galería Nacional de Dinamarca,",
     },
     {
-      url: "../img/Flowers (1935).jpg",
+      url: "img/Flowers (1935).jpg",
       titulo: "Flowers (1935)",
       autor: "Adam Hannytkiewicz",
       descripcion:
         "La composición se organiza sobre un eje vertical central y utiliza pinceladas sueltas, matéricas y luminosas propias del posimpresionismo polaco de entreguerras, equilibrando la transparencia del vidrio con el contraste vibrante de los pétalos frente a un fondo neutro.",
     },
     {
-      url: "../img/Red hind and calf (1855).jpg",
+      url: "img/Red hind and calf (1855).jpg",
       titulo: "Red hind and calf (1855)",
       autor: "John Frederick Herring Snr.",
       descripcion:
         "Situados sobre un terreno herboso frente a un paisaje montañoso y un cielo amplio y dramático, ambos animales destacan por el minucioso realismo anatómico, la suavidad del pelaje y la serenidad expresiva propios de la pintura animalista victoriana",
     },
     {
-      url: "../img/Belt and Fan on a Piece of Cloth..jpg",
+      url: "img/Belt and Fan on a Piece of Cloth..jpg",
       titulo: "Belt and Fan on a Piece of Cloth.",
       autor: "Kubo Shunman ",
       descripcion:
         "Presenta una delicada naturaleza muerta compuesta por un cinturón (obi) y un abanico dispuestos con sobriedad y equilibrio sobre una pieza de tela decorada, destacando el refinamiento artesanal y la estética minimalista propios de los grabados privados de lujo en Japón",
     },
     {
-      url: "../img/Vue Sur La Ponche, Saint-Tropez (1904).jpg",
+      url: "img/Vue Sur La Ponche, Saint-Tropez (1904).jpg",
       titulo: "Vue Sur La Ponche, Saint-Tropez (1904)",
       autor: "Henri Manguin",
       descripcion:
         "La composición estructura la profundidad mediante planos diagonales que van desde el primer término vegetal hacia el horizonte marino, aplicando pinceladas sueltas y tonos luminosos de herencia impresionista que reemplazan el claroscuro tradicional por contrastes cromáticos cálidos y vibrantes.",
     },
     {
-      url: "../img/Moonlit Lake, White Mountains (1894).jpg",
+      url: "img/Moonlit Lake, White Mountains (1894).jpg",
       titulo: "Moonlit Lake, White Mountains (1894)",
       autor: "Hermann Fuechsel",
       descripcion:
