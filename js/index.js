@@ -177,6 +177,8 @@ document.addEventListener("DOMContentLoaded", () => {
   //capturar los daots al enviar el formulario
   const formNuevaTarea = document.querySelector("#formNuevaTarea");
   const alertaError = document.querySelector("#alertaError");
+  let tareaEditandoId = null;
+
   if (formNuevaTarea) {
     formNuevaTarea.addEventListener("submit", function (event) {
       event.preventDefault(); // que la pagina se recargue por defecto
@@ -209,13 +211,27 @@ document.addEventListener("DOMContentLoaded", () => {
       if (validFormFieldInput(formData)) {
         console.log("Todos los datos son correctos. Guardando tarea...");
 
-        taskManager.addTask(
-          formData.titulo,
-          formData.descripcion,
-          formData.fecha,
-          formData.categoria,
-          formData.prioridad
-        );
+        if(tareaEditandoId !== null) {
+          const tareaExistente = taskManager.getTaskById(tareaEditandoId);
+
+          if(tareaExistente) {
+            tareaExistente.name = formData.titulo;
+            tareaExistente.description = formData.descripcion;
+            tareaExistente.dueDate = formData.fecha;
+            tareaExistente.categoria = formData.categoria;
+            tareaExistente.prioridad = formData.prioridad;
+          }
+
+          tareaEditandoId = null;
+        }else {
+          taskManager.addTask(
+            formData.titulo,
+            formData.descripcion,
+            formData.fecha,
+            formData.categoria,
+            formData.prioridad
+          );
+        }
 
         taskManager.save();
         taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
@@ -232,6 +248,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         formNuevaTarea.reset();
 
+        tareaEditandoId = null;
+        document.querySelector("#modalNuevaTareaLabel").textContent = "Crear Nueva Tarea";
+        document.querySelector('button[form="formNuevaTarea"]').textContent = "Guardar Tarea";
+
         //reiniciar selectores
         document.querySelector('[data-target="prioridadTareaModal"] .selector-boton span').textContent = "Alta";
 
@@ -239,6 +259,55 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  //EDITAR TAREA
+  document.querySelector(".lista-tareas").addEventListener("click", (event) => {
+    const botonEditar = event.target.closest(".btn-editar");
+
+    if(!botonEditar) return;
+
+    const tarjetaTarea = botonEditar.closest(".tarjeta-tarea");
+    const taskId = Number(tarjetaTarea.dataset.taskId);
+    const tarea = taskManager.getTaskById(taskId);
+
+    if(!tarea) return;
+    tareaEditandoId = tarea.id;
+
+    
+    document.querySelector("#tituloTarea").value = tarea.name;
+    document.querySelector("#descripcionTarea").value = tarea.description;
+    document.querySelector("#fechaTarea").value = tarea.dueDate;
+    document.querySelector("#categoriaTarea").value = tarea.categoria;
+    document.querySelector("#prioridadTareaModal").value = tarea.prioridad;
+
+    const prioridadOpcion = document.querySelector(
+      `[data-target="prioridadTareaModal"] [data-value="${tarea.prioridad}"]`
+    );
+
+    const categoriaOpcion = document.querySelector(
+      `[data-target="categoriaTarea"] [data-value="${tarea.categoria}"]`
+    );
+
+    if (prioridadOpcion) {
+      document.querySelector(
+        `[data-target="prioridadTareaModal"] .selector-boton span`
+      ).textContent = prioridadOpcion.textContent;
+    }
+
+    if (categoriaOpcion){
+      document.querySelector(
+        `[data-target="categoriaTarea"] .selector-boton span`
+      ).textContent = categoriaOpcion.textContent;
+    }
+
+    document.querySelector("#modalNuevaTareaLabel").textContent = "Editar Tarea";
+    document.querySelector('button[form="formNuevaTarea"]').textContent = "Guardar Cambios";
+
+    const modal = new bootstrap.Modal(
+      document.querySelector("#modalNuevaTarea")
+    );
+    modal.show();
+  });
   //-----------------------------------------------------------------------------------------------------------------------------------
   // CALENDARIO PERSONALIZADO
     const calendarioPersonalizado = document.querySelector(".calendario-contenedor");

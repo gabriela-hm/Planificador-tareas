@@ -64,6 +64,12 @@ class TaskManager {
       this.tasks = JSON.parse(savedTasks);
 
       for (let task of this.tasks) {
+        if (typeof task.description !== "string" || task.description === "undefined") {
+          task.description =
+            typeof task.descripcion === "string" && task.descripcion !== "undefined"
+              ? task.descripcion
+              : "";
+        }
         if (!task.status) {
           task.status = "PENDIENTE";
         }
