@@ -767,4 +767,18 @@ document.addEventListener("DOMContentLoaded", () => {
     taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
   });
 
+  //-----------------------------------------------------------------------------------------
+  //FILTROS DESDE LAS TARJETAS DE RESUMEN
+  document.querySelector("[tarjeta-total]")?.addEventListener("click", () => {
+    document.querySelector('.btn-filtro[data-filtro="Todas"]')?.click();
+  });
+
+  document.querySelector("[tarjeta-completadas]")?.addEventListener("click", () => {
+    document.querySelector('.btn-filtro[data-filtro="Completadas"]')?.click();
+  });
+
+  document.querySelector("[tarjeta-pendientes]")?.addEventListener("click", () =>{
+    document.querySelector('.btn-filtro[data-filtro="Pendientes"]')?.click();
+  });
+
 });

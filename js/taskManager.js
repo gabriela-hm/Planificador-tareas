@@ -95,7 +95,45 @@ class TaskManager {
     }
   }
 
+  //-------------------------------------------------------------------------------------------------
+  //TARJETA RESUMEN
+  actualizarResumen(){
+    const total = this.tasks.length;
+    const completadas = this.tasks.filter(
+      (task) => task.status === "COMPLETADA"
+    ).length;
+
+    const pendientes = this.tasks.filter(
+      (task) => task.status === "PENDIENTE"
+    ).length;
+
+    const porcentajeCompletadas = total > 0 ? Math.round((completadas / total) * 100) : 0;
+    const porcentajePendientes = total > 0 ? Math.round((pendientes / total) * 100) : 0;
+
+    document.querySelector("#totalTareas").textContent = total;
+    document.querySelector("#TotalCompletadas").textContent = `${completadas}/${total}`;
+    document.querySelector("#totalPendientes").textContent = `${pendientes}/${total}`;
+    document.querySelector("#barraCompletadas").style.width = `${porcentajeCompletadas}%`;
+    document.querySelector("#barraPendientes").style.width = `${porcentajePendientes}%`;
+    document.querySelector("#porcentajeEcito").textContent = `${porcentajeCompletadas}%`;
+    document.querySelector("#barraExito").style.width = `${porcentajeCompletadas}%`;
+
+    const mensajeMotivacional = document.querySelector("#mensajeMotivacional");
+    if(total === 0){
+      mensajeMotivacional.textContent = "Comienza a organizar sus tareas!";
+    }else if (porcentajeCompletadas === 100){
+      mensajeMotivacional.textContent = "Excelente, Has completado todo!";
+    }else if (porcentajeCompletadas >=75){
+      mensajeMotivacional.textContent = "Lo estás haciendo genial!";
+    }else if (porcentajeCompletadas >= 50) {
+      mensajeMotivacional.textContent = "Vas por buen camino!";
+    } else {
+      mensajeMotivacional.textContent = "Sigue avanzando, tú puedes!"
+    }
+  }
+ //---------------------------------------------------------------------------------------------------
   render(filtro = "Todas", prioridad = "", busqueda="") {
+    this.actualizarResumen();
     const listaTareas = document.querySelector(".lista-tareas");
 
     if (!listaTareas) {
