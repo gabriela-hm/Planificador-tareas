@@ -159,14 +159,14 @@
           </div>
 
           <div class="modal-body">
-            <div id="alertaError" class="alert alert-danger d-none" role="alert">
-              Hay datos incompletos, completa los campos requeridos antes de guardar.
-            </div>
-            <form id="formNuevaTarea">
+            <form id="formNuevaTarea" novalidate>
               <div class="mb-3">
                 <label for="tituloTarea" class="form-label">Título de la tarea</label>
                 <input type="text" class="form-control" id="tituloTarea" autocomplete="off" placeholder="Ej.Diseñar CSS"
-                  aria-required="true" required />
+                  aria-required="true" aria-describedby="tituloTareaError" aria-invalid="false" required />
+                <div id="tituloTareaError" class="invalid-feedback d-none" role="alert">
+                  Completa este campo.
+                </div>
               </div>
 
               <div class="mb-3">
@@ -223,7 +223,8 @@
               <div class="mb-3">
                 <label for="fechaTarea" class="form-label" >Fecha</label>
                 <div class="calendario-personalizado">
-                  <input type="text" class="form-control" id="fechaTarea" placeholder="Selecciona una fecha" readonly required>
+                  <input type="text" class="form-control" id="fechaTarea" placeholder="Selecciona una fecha"
+                    aria-describedby="fechaTareaError" aria-invalid="false" readonly required>
                   <button
                     type="button"
                     class="btn-calendario-fecha"
@@ -253,6 +254,9 @@
                     </div>
                     <div class="calendario-fechas"></div>
                   </div>
+                </div>
+                <div id="fechaTareaError" class="invalid-feedback d-none" role="alert">
+                  Completa este campo.
                 </div>
               </div>
             </form>
@@ -307,16 +311,13 @@
     <!-- MODAL DE CONFIRMACIÓN -->
      <div id="modalConfirmacion" class="modal-confirmacion d-none">
       <div class="contenido-confirmacion">
-        <div class="icono-confirmacion">
-          <i class="fa-solid fa-trash-can"></i>
-        </div>
         <h5 id="tituloConfirmacion">¿Eliminar tarea?</h5>
         <p id="mensajeConfirmacion">
           ¿Estás seguro de elimiar esta tarea?
           Esta acción no se puede deshacer
         </p>
         <div class="acciones-confirmacion">
-          <button type="button" id="cancelarConfirmacion">
+          <button type="button" id="cancelarConfirmacion" class="btn btn-secondary">
             Cancelar
           </button>
           <button type="button" id="aceptarConfirmacion">

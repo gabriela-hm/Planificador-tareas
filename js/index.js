@@ -100,9 +100,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const botonAceptarConfirmacion = document.querySelector("#aceptarConfirmacion");
 
   let accionConfirmada = null;
-  function mostrarConfirmacion(titulo, mensaje, accion) {
+  function mostrarConfirmacion(titulo, mensaje, accion, textoAceptar = "Sí, eliminar") {
     tituloConfirmacion.textContent = titulo;
     mensajeConfirmacion.textContent = mensaje;
+    botonAceptarConfirmacion.textContent = textoAceptar;
 
     accionConfirmada = accion;
     modalConfirmacion.classList.remove("d-none");
@@ -194,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
   //--------------------------------------------------------------------------------------------
   //VALIDACION DE CAMPOS FORMULARIO NUEVA TAREA
   function validFormFieldInput(data) {
-    let isValid = true;
+    let isValid = true; 
 
     if (!data.titulo || data.titulo.trim() === "") {
       console.log("Realiza un ajuste: El nombre no puede estar vacío.");
@@ -215,11 +216,35 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   //capturar los daots al enviar el formulario
   const formNuevaTarea = document.querySelector("#formNuevaTarea");
-  const alertaError = document.querySelector("#alertaError");
   let tareaEditandoId = null;
+  let formularioModificado = false;
 
   if (formNuevaTarea) {
+    const tituloTareaInput = document.querySelector("#tituloTarea");
+    const tituloTareaError = document.querySelector("#tituloTareaError");
+    const fechaTareaError = document.querySelector("#fechaTareaError");
+
+    //detectar cambios en el formulario
+    formNuevaTarea.querySelectorAll("input, textarea").forEach((campo) => {
+      campo.addEventListener("input", () => {
+        formularioModificado = true;
+      });
+      campo.addEventListener("change", () => {
+        formularioModificado = true;
+      });
+    });
+
+    tituloTareaInput?.addEventListener("input", () => {
+      if (tituloTareaInput.value.trim()) {
+        tituloTareaError?.classList.add("d-none");
+        tituloTareaError?.classList.remove("d-block");
+        tituloTareaInput.classList.remove("is-invalid");
+        tituloTareaInput.setAttribute("aria-invalid", "false");
+      }
+    });
+
     const reiniciarFormularioTarea = () => {
+      formularioModificado = false;
       tareaEditandoId = null;
       formNuevaTarea.reset();
       document.querySelector("#modalNuevaTareaLabel").textContent = "Crear Nueva Tarea";
@@ -227,7 +252,14 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelector('[data-target="prioridadTareaModal"] .selector-boton span').textContent = "Alta";
       document.querySelector('[data-target="categoriaTarea"] .selector-boton span').textContent = "Selecciona una categoría";
       document.querySelector(".calendario-contenedor")?.classList.add("d-none");
-      alertaError?.classList.add("d-none");
+      tituloTareaError?.classList.add("d-none");
+      tituloTareaError?.classList.remove("d-block");
+      tituloTareaInput?.classList.remove("is-invalid");
+      tituloTareaInput?.setAttribute("aria-invalid", "false");
+      fechaTareaError?.classList.add("d-none");
+      fechaTareaError?.classList.remove("d-block");
+      document.querySelector("#fechaTarea")?.classList.remove("is-invalid");
+      document.querySelector("#fechaTarea")?.setAttribute("aria-invalid", "false");
 
       const categoriaError = document.querySelector("#categoriaError");
       const categoriaSelectorButton = document.querySelector(
@@ -242,6 +274,23 @@ document.addEventListener("DOMContentLoaded", () => {
     document
       .querySelector(".btn-nueva-tarea")
       ?.addEventListener("click", reiniciarFormularioTarea);
+
+    const modalNuevaTarea = document.querySelector("#modalNuevaTarea");
+    modalNuevaTarea.addEventListener("hide.bs.modal", (event) => {
+      if (!formularioModificado) return;
+
+      event.preventDefault();
+      mostrarConfirmacion(
+        "Cambios sin guardar",
+        "Tienes cambios sin guardar. ¿Deseas cerrar sin guardar?",
+        () => {
+          formularioModificado = false;
+          reiniciarFormularioTarea();
+          bootstrap.Modal.getOrCreateInstance(modalNuevaTarea).hide();
+        },
+        "Sí, cerrar"
+      );
+    });
 
     formNuevaTarea.addEventListener("submit", function (event) {
       event.preventDefault(); // que la pagina se recargue por defecto
@@ -270,6 +319,18 @@ document.addEventListener("DOMContentLoaded", () => {
       categoriaError?.classList.toggle("d-block", categoriaInvalida);
       categoriaSelectorButton?.classList.toggle("is-invalid", categoriaInvalida);
       categoriaSelectorButton?.setAttribute("aria-invalid", String(categoriaInvalida));
+
+      const tituloInvalido = !formData.titulo || formData.titulo.trim() === "";
+      tituloTareaError?.classList.toggle("d-none", !tituloInvalido);
+      tituloTareaError?.classList.toggle("d-block", tituloInvalido);
+      nuevaTareaNombreInput?.classList.toggle("is-invalid", tituloInvalido);
+      nuevaTareaNombreInput?.setAttribute("aria-invalid", String(tituloInvalido));
+
+      const fechaInvalida = !formData.fecha || formData.fecha.trim() === "";
+      fechaTareaError?.classList.toggle("d-none", !fechaInvalida);
+      fechaTareaError?.classList.toggle("d-block", fechaInvalida);
+      fechaInput?.classList.toggle("is-invalid", fechaInvalida);
+      fechaInput?.setAttribute("aria-invalid", String(fechaInvalida));
 
       if (validFormFieldInput(formData)) {
         console.log("Todos los datos son correctos. Guardando tarea...");
@@ -300,13 +361,14 @@ document.addEventListener("DOMContentLoaded", () => {
         taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
 
         console.log("Tarea registrada:", taskManager.tasks);
-        alertaError.classList.add("d-none");
 
         const modalElement = document.querySelector("#modalNuevaTarea");
         const modalInstance =
           bootstrap.Modal.getInstance(modalElement) ||
           new bootstrap.Modal(modalElement);
 
+        
+        formularioModificado = false;
         modalInstance.hide();
 
         reiniciarFormularioTarea();
@@ -326,6 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if(!tarea) return;
     tareaEditandoId = tarea.id;
+    formularioModificado = false;
 
     
     document.querySelector("#tituloTarea").value = tarea.name;
@@ -366,6 +429,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // CALENDARIO PERSONALIZADO
     const calendarioPersonalizado = document.querySelector(".calendario-contenedor");
     const campoFechaTarea = document.querySelector("#fechaTarea");
+    const fechaTareaError = document.querySelector("#fechaTareaError");
     const botonCalendarioFecha = document.querySelector(".btn-calendario-fecha");
     const calendarioFechas = document.querySelector(".calendario-fechas");
     const mesActual = document.querySelector(".mes-actual");
@@ -426,6 +490,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         botonDia.addEventListener("click", () =>{
           campoFechaTarea.value = fechaIso;
+          campoFechaTarea.dispatchEvent(new Event("change", { bubbles: true }));
+          fechaTareaError?.classList.add("d-none");
+          fechaTareaError?.classList.remove("d-block");
+          campoFechaTarea.classList.remove("is-invalid");
+          campoFechaTarea.setAttribute("aria-invalid", "false");
           calendarioPersonalizado.classList.add("d-none");
           mostrarCalendario();
         });
@@ -563,8 +632,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (botonBorrarSubtarea) {
-      task.subtareas.splice(indiceSubtarea, 1);
-      task.subtareasCompletadas.splice(indiceSubtarea, 1);
+      mostrarConfirmacion(
+        "¿Eliminar subtarea?",
+        "¿Estás seguro de eliminar esta subtarea? Esta acción no se puede deshacer.",
+        () => {
+          task.subtareas.splice(indiceSubtarea, 1);
+          task.subtareasCompletadas.splice(indiceSubtarea, 1);
+          taskManager.save();
+          taskManager.render(filtroActual, filtroPrioridad.value, buscadorTarea.value);
+        }
+      );
+      return;
     } else {
       tareaSeleccionadaId = task.id;
       indiceSubtareaSeleccionada = indiceSubtarea;
