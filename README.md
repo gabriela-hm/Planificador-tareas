@@ -6,4 +6,4 @@
 
 ## Ajustes:
 
-2. adjuntar la foto de arte en la targeta de arte, para que sea mas visible, añadir datos
+1. responsive
