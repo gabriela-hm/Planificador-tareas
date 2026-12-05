@@ -87,24 +87,63 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
+
+
+
   //----------------------------------------------------------------------------------------------------------------------
   //ELIMINAR TAREA
+  //modal confirmacion
+  const modalConfirmacion = document.querySelector("#modalConfirmacion");
+  const tituloConfirmacion = document.querySelector("#tituloConfirmacion");
+  const mensajeConfirmacion = document.querySelector("#mensajeConfirmacion");
+  const botonCancelarConfirmacion = document.querySelector("#cancelarConfirmacion");
+  const botonAceptarConfirmacion = document.querySelector("#aceptarConfirmacion");
+
+  let accionConfirmada = null;
+  function mostrarConfirmacion(titulo, mensaje, accion) {
+    tituloConfirmacion.textContent = titulo;
+    mensajeConfirmacion.textContent = mensaje;
+
+    accionConfirmada = accion;
+    modalConfirmacion.classList.remove("d-none");
+  }
+
+  botonCancelarConfirmacion.addEventListener("click", () => {
+    modalConfirmacion.classList.add("d-none");
+    accionConfirmada = null;
+  });
+
+  botonAceptarConfirmacion.addEventListener("click", () => {
+    if (accionConfirmada) {
+      accionConfirmada();
+    }
+
+    modalConfirmacion.classList.add("d-none");
+    accionConfirmada = null;
+  });
+
+  // eliminar taarea
   document.addEventListener("click", (event) => {
-    if (event.target.closest(".delete-button")) {
-      const botonEliminar = event.target.closest(".delete-button");
-      const tarjetaTarea = botonEliminar.closest(".tarjeta-tarea");
-      if (tarjetaTarea) {
-        const taskId = Number(tarjetaTarea.dataset.taskId);
+    const botonEliminar = event.target.closest(".delete-button");
 
-        console.log("Tarjeta seleccionada:", tarjetaTarea);
-        console.log("ID de la tarjeta:", taskId);
-        console.log("Todas las tarjetas:", document.querySelectorAll(".tarjeta-tarea"));
+    if (!botonEliminar) return;
 
-        taskManager.deleteTask(taskId);
-        taskManager.save();
-        tarjetaTarea.remove();
-        console.log("Tareas después de eliminar:", taskManager.tasks);
-      }
+    const tarjetaTarea = botonEliminar.closest(".tarjeta-tarea");
+
+    if (tarjetaTarea) {
+      const taskId = Number(tarjetaTarea.dataset.taskId);
+
+      mostrarConfirmacion(
+        "¿Eliminar tarea?",
+        "¿Estás seguro de eliminar esta tarea? Esta acción no se puede deshacer.",
+        () => {
+          taskManager.deleteTask(taskId);
+          taskManager.save();
+          tarjetaTarea.remove();
+
+          console.log("Tareas después de eliminar:", taskManager.tasks);
+        }
+      );
     }
   });
   //----------------------------------------------------------------------------------------------------------------------
@@ -180,6 +219,30 @@ document.addEventListener("DOMContentLoaded", () => {
   let tareaEditandoId = null;
 
   if (formNuevaTarea) {
+    const reiniciarFormularioTarea = () => {
+      tareaEditandoId = null;
+      formNuevaTarea.reset();
+      document.querySelector("#modalNuevaTareaLabel").textContent = "Crear Nueva Tarea";
+      document.querySelector('button[form="formNuevaTarea"]').textContent = "Guardar Tarea";
+      document.querySelector('[data-target="prioridadTareaModal"] .selector-boton span').textContent = "Alta";
+      document.querySelector('[data-target="categoriaTarea"] .selector-boton span').textContent = "Selecciona una categoría";
+      document.querySelector(".calendario-contenedor")?.classList.add("d-none");
+      alertaError?.classList.add("d-none");
+
+      const categoriaError = document.querySelector("#categoriaError");
+      const categoriaSelectorButton = document.querySelector(
+        '[data-target="categoriaTarea"] .selector-boton'
+      );
+      categoriaError?.classList.add("d-none");
+      categoriaError?.classList.remove("d-block");
+      categoriaSelectorButton?.classList.remove("is-invalid");
+      categoriaSelectorButton?.setAttribute("aria-invalid", "false");
+    };
+
+    document
+      .querySelector(".btn-nueva-tarea")
+      ?.addEventListener("click", reiniciarFormularioTarea);
+
     formNuevaTarea.addEventListener("submit", function (event) {
       event.preventDefault(); // que la pagina se recargue por defecto
 
@@ -246,16 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modalInstance.hide();
 
-        formNuevaTarea.reset();
-
-        tareaEditandoId = null;
-        document.querySelector("#modalNuevaTareaLabel").textContent = "Crear Nueva Tarea";
-        document.querySelector('button[form="formNuevaTarea"]').textContent = "Guardar Tarea";
-
-        //reiniciar selectores
-        document.querySelector('[data-target="prioridadTareaModal"] .selector-boton span').textContent = "Alta";
-
-        document.querySelector('[data-target="categoriaTarea"] .selector-boton span').textContent = "Selecciona una categoría";
+        reiniciarFormularioTarea();
       }
     });
   }
